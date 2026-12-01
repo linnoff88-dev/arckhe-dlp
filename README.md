@@ -1,4 +1,4 @@
-[![arckhe-inemadlp — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemadlp/)
+[![arckhe-inemadlp — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemadlp/guia/index.html)
 
 # arckhedlp
 
