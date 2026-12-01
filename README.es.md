@@ -6,7 +6,7 @@ Downloader personal de video y audio (FastAPI + yt-dlp) que funciona en tu VPS. 
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-arckhedlp/arckhe-/guia/es/**
 
 ---
 
