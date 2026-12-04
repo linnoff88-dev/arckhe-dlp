@@ -1,11 +1,11 @@
-"""Autenticaçêo: senha única, cookie de sessêo assinado, token de upload."""
+"""Autenticação: senha única, cookie de sessão assinado, token de upload."""
 
 import hmac
 
 from itsdangerous import BadData, URLSafeSerializer
 
 SESSION_COOKIE = "ARCKHÉdlp_session"
-SESSION_MAX_AGE = 315_360_000  # 10 anos: na prática a sessêo nêo expira
+SESSION_MAX_AGE = 315_360_000  # 10 anos: na prática a sessão não expira
 _SALT = "ARCKHÉdlp-session"
 _PAYLOAD = "ok"
 
