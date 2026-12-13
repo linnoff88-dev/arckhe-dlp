@@ -8,7 +8,7 @@ deletes itself after 6 hours.
 
 ## 📖 User guide
 
-Complete guide (landing page + step-by-step instructions): **https://inematds.github.io/inemadlp/guia/en/**
+Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-dlp/guia/en/**
 
 ---
 
@@ -127,7 +127,7 @@ correct permissions, starts the containers, and prints the password at the end:
 ```bash
 ssh usuario@203.0.113.10
 
-git clone https://github.com/inematds/inemadlp.git
+git clone https://github.com/linnoff88-dev/arckhe-dlp.git
 cd inemadlp
 ./instalar.sh dlp.seudominio
 ```
@@ -148,7 +148,7 @@ If you prefer to do it by hand or understand each part:
 ```bash
 ssh usuario@203.0.113.10
 
-git clone https://github.com/inematds/inemadlp.git
+git clone https://github.com/linnoff88-dev/arckhe-dlp.git
 cd inemadlp
 ```
 

@@ -118,7 +118,7 @@ DOMINIO_ATUAL=""
 [ -f .env ] && DOMINIO_ATUAL="$(grep -s '^DLP_DOMAIN=' .env | head -1 | cut -d= -f2-)"
 if [ -z "$DOMINIO" ]; then
   echo "Qual o domínio onde o inemadlp vai responder?"
-  echo "Só o nome, sem https:// e sem barra no fim. Ex.: dlp.inema.club"
+  echo "Só o nome, sem https:// e sem barra no fim. Ex.: dlp.arckhe"
   if [ -n "$DOMINIO_ATUAL" ]; then
     printf 'Domínio [%s]: ' "$DOMINIO_ATUAL"
   else

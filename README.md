@@ -8,7 +8,7 @@ depois de 6 horas.
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/inemadlp/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-dlp/guia/**
 
 ---
 
@@ -123,7 +123,7 @@ containers e imprime a senha no fim:
 ```bash
 ssh usuario@203.0.113.10
 
-git clone https://github.com/inematds/inemadlp.git
+git clone https://github.com/linnoff88-dev/arckhe-dlp.git
 cd inemadlp
 ./instalar.sh dlp.seudominio
 ```
@@ -144,7 +144,7 @@ Se preferir fazer à mão, ou entender cada peça:
 ```bash
 ssh usuario@203.0.113.10
 
-git clone https://github.com/inematds/inemadlp.git
+git clone https://github.com/linnoff88-dev/arckhe-dlp.git
 cd inemadlp
 ```
 

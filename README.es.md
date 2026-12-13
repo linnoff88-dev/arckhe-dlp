@@ -6,7 +6,7 @@ Downloader personal de video y audio (FastAPI + yt-dlp) que funciona en tu VPS. 
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/inemadlp/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-dlp/guia/es/**
 
 ---
 
@@ -121,7 +121,7 @@ contenedores e imprime la contraseña al final:
 ```bash
 ssh usuario@203.0.113.10
 
-git clone https://github.com/inematds/inemadlp.git
+git clone https://github.com/linnoff88-dev/arckhe-dlp.git
 cd inemadlp
 ./instalar.sh dlp.seudominio
 ```
@@ -142,7 +142,7 @@ Si prefieres hacerlo a mano o entender cada parte:
 ```bash
 ssh usuario@203.0.113.10
 
-git clone https://github.com/inematds/inemadlp.git
+git clone https://github.com/linnoff88-dev/arckhe-dlp.git
 cd inemadlp
 ```
 
