@@ -1,7 +1,7 @@
 import pytest
 
-from inemadlp import reaper
-from inemadlp.store import ERROR, EXPIRED, PENDING, READY, RUNNING, Store
+from arckhedlp import reaper
+from arckhedlp.store import ERROR, EXPIRED, PENDING, READY, RUNNING, Store
 
 HORA = 3600
 

@@ -1,4 +1,4 @@
-# inemadlp Implementation Plan
+# arckhedlp Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -18,7 +18,7 @@
 - Sem escolha de resolução, sem playlists, sem legendas, sem corte.
 - Sessão sem expiração prática (cookie de 10 anos). Trocar a senha não desloga.
 - Senha em texto puro no `.env`; comparação em tempo constante.
-- Raiz de dados: `DLP_DATA_DIR`, padrão `/data`. Downloads em `{DLP_DATA_DIR}/downloads/{job_id}/`, banco em `{DLP_DATA_DIR}/inemadlp.db`, cookies em `{DLP_DATA_DIR}/cookies.txt`.
+- Raiz de dados: `DLP_DATA_DIR`, padrão `/data`. Downloads em `{DLP_DATA_DIR}/downloads/{job_id}/`, banco em `{DLP_DATA_DIR}/arckhedlp.db`, cookies em `{DLP_DATA_DIR}/cookies.txt`.
 - Todo módulo recebe caminhos e relógio por parâmetro — nada de ler env fora de `config.py`.
 - Sem framework de frontend, sem bundler. A PWA é `index.html` + `app.js` + `style.css`.
 - Toda a interface em português.
@@ -30,18 +30,18 @@
 | Arquivo | Responsabilidade |
 |---|---|
 | `pyproject.toml` | dependências e configuração do pytest |
-| `src/inemadlp/config.py` | lê o ambiente uma vez, expõe um `Settings` congelado |
-| `src/inemadlp/store.py` | schema e CRUD de jobs no SQLite |
-| `src/inemadlp/auth.py` | verificação da senha, assinatura/validação do cookie, token de upload |
-| `src/inemadlp/cookies.py` | valida o formato Netscape e grava `cookies.txt` atomicamente |
-| `src/inemadlp/downloader.py` | traduz um job em argumentos de yt-dlp e executa |
-| `src/inemadlp/reaper.py` | apaga arquivos além do TTL e jobs antigos do banco |
-| `src/inemadlp/worker.py` | laço que consome a fila |
-| `src/inemadlp/api.py` | rotas HTTP e montagem da PWA |
-| `src/inemadlp/web/index.html` | tela única: login, formulário, lista, cookies |
-| `src/inemadlp/web/app.js` | fetch, polling, render |
-| `src/inemadlp/web/style.css` | estilo dark |
-| `src/inemadlp/web/manifest.json` | manifesto da PWA |
+| `src/arckhedlp/config.py` | lê o ambiente uma vez, expõe um `Settings` congelado |
+| `src/arckhedlp/store.py` | schema e CRUD de jobs no SQLite |
+| `src/arckhedlp/auth.py` | verificação da senha, assinatura/validação do cookie, token de upload |
+| `src/arckhedlp/cookies.py` | valida o formato Netscape e grava `cookies.txt` atomicamente |
+| `src/arckhedlp/downloader.py` | traduz um job em argumentos de yt-dlp e executa |
+| `src/arckhedlp/reaper.py` | apaga arquivos além do TTL e jobs antigos do banco |
+| `src/arckhedlp/worker.py` | laço que consome a fila |
+| `src/arckhedlp/api.py` | rotas HTTP e montagem da PWA |
+| `src/arckhedlp/web/index.html` | tela única: login, formulário, lista, cookies |
+| `src/arckhedlp/web/app.js` | fetch, polling, render |
+| `src/arckhedlp/web/style.css` | estilo dark |
+| `src/arckhedlp/web/manifest.json` | manifesto da PWA |
 | `sync-cookies.sh` | atalho da máquina Linux: Firefox → Netscape → `curl` |
 | `Dockerfile`, `docker-compose.yml`, `Caddyfile`, `.env.example` | deploy |
 | `tests/` | um arquivo de teste por módulo |
@@ -51,7 +51,7 @@
 ### Task 1: Esqueleto do projeto e configuração
 
 **Files:**
-- Create: `pyproject.toml`, `src/inemadlp/__init__.py`, `src/inemadlp/config.py`, `.gitignore`, `.env.example`
+- Create: `pyproject.toml`, `src/arckhedlp/__init__.py`, `src/arckhedlp/config.py`, `.gitignore`, `.env.example`
 - Test: `tests/test_config.py`
 
 **Interfaces:**
@@ -62,7 +62,7 @@
 
 ```toml
 [project]
-name = "inemadlp"
+name = "arckhedlp"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
@@ -125,7 +125,7 @@ Criar `tests/test_config.py`:
 ```python
 import pytest
 
-from inemadlp.config import load_settings
+from arckhedlp.config import load_settings
 
 BASE_ENV = {
     "DLP_PASSWORD": "segredo",
@@ -138,7 +138,7 @@ def test_load_settings_uses_defaults():
     settings = load_settings(BASE_ENV)
     assert settings.ttl_hours == 6
     assert str(settings.data_dir) == "/data"
-    assert str(settings.db_path) == "/data/inemadlp.db"
+    assert str(settings.db_path) == "/data/arckhedlp.db"
     assert str(settings.downloads_dir) == "/data/downloads"
     assert str(settings.cookies_path) == "/data/cookies.txt"
 
@@ -163,11 +163,11 @@ def test_settings_is_frozen():
 - [ ] **Step 4: Rodar o teste e confirmar que falha**
 
 Run: `python -m pytest tests/test_config.py -v`
-Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.config'`
+Expected: FAIL com `ModuleNotFoundError: No module named 'arckhedlp.config'`
 
 - [ ] **Step 5: Implementar `config.py`**
 
-Criar `src/inemadlp/__init__.py` vazio e `src/inemadlp/config.py`:
+Criar `src/arckhedlp/__init__.py` vazio e `src/arckhedlp/config.py`:
 
 ```python
 """Leitura do ambiente. Nenhum outro módulo lê variáveis de ambiente."""
@@ -189,7 +189,7 @@ class Settings:
 
     @property
     def db_path(self) -> Path:
-        return self.data_dir / "inemadlp.db"
+        return self.data_dir / "arckhedlp.db"
 
     @property
     def downloads_dir(self) -> Path:
@@ -230,7 +230,7 @@ git commit -m "feat: esqueleto do projeto e leitura de configuracao"
 ### Task 2: Store — persistência de jobs
 
 **Files:**
-- Create: `src/inemadlp/store.py`
+- Create: `src/arckhedlp/store.py`
 - Test: `tests/test_store.py`
 
 **Interfaces:**
@@ -259,7 +259,7 @@ Criar `tests/test_store.py`:
 ```python
 import pytest
 
-from inemadlp.store import ERROR, EXPIRED, PENDING, READY, RUNNING, Store
+from arckhedlp.store import ERROR, EXPIRED, PENDING, READY, RUNNING, Store
 
 
 @pytest.fixture
@@ -350,7 +350,7 @@ def test_reopening_store_keeps_data(tmp_path):
 - [ ] **Step 2: Rodar o teste e confirmar que falha**
 
 Run: `.venv/bin/python -m pytest tests/test_store.py -v`
-Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.store'`
+Expected: FAIL com `ModuleNotFoundError: No module named 'arckhedlp.store'`
 
 - [ ] **Step 3: Implementar `store.py`**
 
@@ -507,7 +507,7 @@ Expected: 9 testes PASS
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/inemadlp/store.py tests/test_store.py
+git add src/arckhedlp/store.py tests/test_store.py
 git commit -m "feat: persistencia de jobs em sqlite"
 ```
 
@@ -516,13 +516,13 @@ git commit -m "feat: persistencia de jobs em sqlite"
 ### Task 3: Auth — senha, cookie de sessão e token de upload
 
 **Files:**
-- Create: `src/inemadlp/auth.py`
+- Create: `src/arckhedlp/auth.py`
 - Test: `tests/test_auth.py`
 
 **Interfaces:**
 - Consumes: nada (recebe segredos por parâmetro).
 - Produces:
-  - `SESSION_COOKIE = "inemadlp_session"`
+  - `SESSION_COOKIE = "arckhedlp_session"`
   - `SESSION_MAX_AGE = 315_360_000` (10 anos em segundos)
   - `check_password(dada: str, esperada: str) -> bool` — comparação em tempo constante.
   - `issue_session(secret_key: str) -> str` — devolve o valor assinado do cookie.
@@ -534,7 +534,7 @@ git commit -m "feat: persistencia de jobs em sqlite"
 Criar `tests/test_auth.py`:
 
 ```python
-from inemadlp import auth
+from arckhedlp import auth
 
 CHAVE = "chave-secreta"
 
@@ -576,7 +576,7 @@ def test_session_lasts_ten_years():
 - [ ] **Step 2: Rodar o teste e confirmar que falha**
 
 Run: `.venv/bin/python -m pytest tests/test_auth.py -v`
-Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.auth'`
+Expected: FAIL com `ModuleNotFoundError: No module named 'arckhedlp.auth'`
 
 - [ ] **Step 3: Implementar `auth.py`**
 
@@ -587,9 +587,9 @@ import hmac
 
 from itsdangerous import BadSignature, URLSafeSerializer
 
-SESSION_COOKIE = "inemadlp_session"
+SESSION_COOKIE = "arckhedlp_session"
 SESSION_MAX_AGE = 315_360_000  # 10 anos: na prática a sessão não expira
-_SALT = "inemadlp-session"
+_SALT = "arckhedlp-session"
 _PAYLOAD = "ok"
 
 
@@ -626,7 +626,7 @@ Expected: 6 testes PASS
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/inemadlp/auth.py tests/test_auth.py
+git add src/arckhedlp/auth.py tests/test_auth.py
 git commit -m "feat: senha unica, sessao assinada e token de upload"
 ```
 
@@ -635,7 +635,7 @@ git commit -m "feat: senha unica, sessao assinada e token de upload"
 ### Task 4: Cookies — validação e gravação atômica
 
 **Files:**
-- Create: `src/inemadlp/cookies.py`
+- Create: `src/arckhedlp/cookies.py`
 - Test: `tests/test_cookies.py`
 
 **Interfaces:**
@@ -654,7 +654,7 @@ Criar `tests/test_cookies.py`:
 ```python
 import pytest
 
-from inemadlp import cookies
+from arckhedlp import cookies
 
 VALIDO = (
     "# Netscape HTTP Cookie File\n"
@@ -706,7 +706,7 @@ def test_last_updated(tmp_path):
 - [ ] **Step 2: Rodar o teste e confirmar que falha**
 
 Run: `.venv/bin/python -m pytest tests/test_cookies.py -v`
-Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.cookies'`
+Expected: FAIL com `ModuleNotFoundError: No module named 'arckhedlp.cookies'`
 
 - [ ] **Step 3: Implementar `cookies.py`**
 
@@ -770,7 +770,7 @@ Expected: 6 testes PASS
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/inemadlp/cookies.py tests/test_cookies.py
+git add src/arckhedlp/cookies.py tests/test_cookies.py
 git commit -m "feat: upload de cookies com validacao e gravacao atomica"
 ```
 
@@ -779,7 +779,7 @@ git commit -m "feat: upload de cookies com validacao e gravacao atomica"
 ### Task 5: Downloader — tradução para yt-dlp e execução
 
 **Files:**
-- Create: `src/inemadlp/downloader.py`
+- Create: `src/arckhedlp/downloader.py`
 - Test: `tests/test_downloader.py`
 
 **Interfaces:**
@@ -800,7 +800,7 @@ from pathlib import Path
 
 import pytest
 
-from inemadlp import downloader
+from arckhedlp import downloader
 
 
 def test_video_opts_cap_at_1080_and_remux_mp4(tmp_path):
@@ -867,7 +867,7 @@ def test_downloads_a_real_short_video(tmp_path):
 - [ ] **Step 2: Rodar o teste e confirmar que falha**
 
 Run: `.venv/bin/python -m pytest tests/test_downloader.py -v`
-Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.downloader'`
+Expected: FAIL com `ModuleNotFoundError: No module named 'arckhedlp.downloader'`
 
 - [ ] **Step 3: Implementar `downloader.py`**
 
@@ -981,7 +981,7 @@ Expected: PASS. Se falhar com mensagem de bot/login, é bloqueio de IP — anote
 - [ ] **Step 6: Commit**
 
 ```bash
-git add src/inemadlp/downloader.py tests/test_downloader.py
+git add src/arckhedlp/downloader.py tests/test_downloader.py
 git commit -m "feat: downloader sobre yt-dlp com progresso e deteccao de bloqueio"
 ```
 
@@ -990,7 +990,7 @@ git commit -m "feat: downloader sobre yt-dlp com progresso e deteccao de bloquei
 ### Task 6: Reaper — expiração por TTL
 
 **Files:**
-- Create: `src/inemadlp/reaper.py`
+- Create: `src/arckhedlp/reaper.py`
 - Test: `tests/test_reaper.py`
 
 **Interfaces:**
@@ -1006,8 +1006,8 @@ Criar `tests/test_reaper.py`:
 ```python
 import pytest
 
-from inemadlp import reaper
-from inemadlp.store import EXPIRED, READY, Store
+from arckhedlp import reaper
+from arckhedlp.store import EXPIRED, READY, Store
 
 HORA = 3600
 
@@ -1074,7 +1074,7 @@ def test_purges_history_after_thirty_days(ambiente):
 - [ ] **Step 2: Rodar o teste e confirmar que falha**
 
 Run: `.venv/bin/python -m pytest tests/test_reaper.py -v`
-Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.reaper'`
+Expected: FAIL com `ModuleNotFoundError: No module named 'arckhedlp.reaper'`
 
 - [ ] **Step 3: Implementar `reaper.py`**
 
@@ -1084,7 +1084,7 @@ Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.reaper'`
 import shutil
 from pathlib import Path
 
-from inemadlp.store import Store
+from arckhedlp.store import Store
 
 HISTORY_DAYS = 30
 
@@ -1108,7 +1108,7 @@ Expected: 5 testes PASS
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/inemadlp/reaper.py tests/test_reaper.py
+git add src/arckhedlp/reaper.py tests/test_reaper.py
 git commit -m "feat: expiracao de arquivos por ttl"
 ```
 
@@ -1117,7 +1117,7 @@ git commit -m "feat: expiracao de arquivos por ttl"
 ### Task 7: Worker — laço da fila
 
 **Files:**
-- Create: `src/inemadlp/worker.py`
+- Create: `src/arckhedlp/worker.py`
 - Test: `tests/test_worker.py`
 
 **Interfaces:**
@@ -1137,10 +1137,10 @@ from pathlib import Path
 
 import pytest
 
-from inemadlp import worker
-from inemadlp.config import load_settings
-from inemadlp.downloader import DownloadError, DownloadResult
-from inemadlp.store import ERROR, PENDING, READY, Store
+from arckhedlp import worker
+from arckhedlp.config import load_settings
+from arckhedlp.downloader import DownloadError, DownloadResult
+from arckhedlp.store import ERROR, PENDING, READY, Store
 
 
 @pytest.fixture
@@ -1230,7 +1230,7 @@ def test_recover_on_boot_clears_orphans(ambiente):
 - [ ] **Step 2: Rodar o teste e confirmar que falha**
 
 Run: `.venv/bin/python -m pytest tests/test_worker.py -v`
-Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.worker'`
+Expected: FAIL com `ModuleNotFoundError: No module named 'arckhedlp.worker'`
 
 - [ ] **Step 3: Implementar `worker.py`**
 
@@ -1241,9 +1241,9 @@ import asyncio
 import logging
 import time
 
-from inemadlp import downloader, reaper
-from inemadlp.config import Settings
-from inemadlp.store import Store
+from arckhedlp import downloader, reaper
+from arckhedlp.config import Settings
+from arckhedlp.store import Store
 
 logger = logging.getLogger(__name__)
 
@@ -1295,7 +1295,7 @@ Expected: 6 testes PASS
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/inemadlp/worker.py tests/test_worker.py
+git add src/arckhedlp/worker.py tests/test_worker.py
 git commit -m "feat: worker da fila com recuperacao no boot"
 ```
 
@@ -1304,7 +1304,7 @@ git commit -m "feat: worker da fila com recuperacao no boot"
 ### Task 8: API — rotas HTTP
 
 **Files:**
-- Create: `src/inemadlp/api.py`
+- Create: `src/arckhedlp/api.py`
 - Test: `tests/test_api.py`
 
 **Interfaces:**
@@ -1331,9 +1331,9 @@ Criar `tests/test_api.py`:
 import pytest
 from fastapi.testclient import TestClient
 
-from inemadlp.api import create_app
-from inemadlp.config import load_settings
-from inemadlp.store import Store
+from arckhedlp.api import create_app
+from arckhedlp.config import load_settings
+from arckhedlp.store import Store
 
 SENHA = "senha-de-teste"
 TOKEN = "token-de-teste"
@@ -1479,23 +1479,23 @@ def test_serves_the_pwa(ambiente):
     cliente, _, _ = ambiente
     resposta = cliente.get("/")
     assert resposta.status_code == 200
-    assert "inemadlp" in resposta.text.lower()
+    assert "arckhedlp" in resposta.text.lower()
 ```
 
 - [ ] **Step 2: Criar um `index.html` mínimo para o teste da PWA passar**
 
-A Task 9 escreve a interface de verdade. Por ora, criar `src/inemadlp/web/index.html`:
+A Task 9 escreve a interface de verdade. Por ora, criar `src/arckhedlp/web/index.html`:
 
 ```html
 <!doctype html>
 <meta charset="utf-8">
-<title>inemadlp</title>
+<title>arckhedlp</title>
 ```
 
 - [ ] **Step 3: Rodar o teste e confirmar que falha**
 
 Run: `.venv/bin/python -m pytest tests/test_api.py -v`
-Expected: FAIL com `ModuleNotFoundError: No module named 'inemadlp.api'`
+Expected: FAIL com `ModuleNotFoundError: No module named 'arckhedlp.api'`
 
 - [ ] **Step 4: Implementar `api.py`**
 
@@ -1512,9 +1512,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from inemadlp import auth, cookies, downloader, worker
-from inemadlp.config import Settings, load_settings
-from inemadlp.store import READY, Job, Store
+from arckhedlp import auth, cookies, downloader, worker
+from arckhedlp.config import Settings, load_settings
+from arckhedlp.store import READY, Job, Store
 
 WEB_DIR = Path(__file__).parent / "web"
 FORMATOS_VALIDOS = ("video", "audio")
@@ -1665,7 +1665,7 @@ Expected: todos PASS, 1 deselecionado
 - [ ] **Step 7: Commit**
 
 ```bash
-git add src/inemadlp/api.py src/inemadlp/web/index.html tests/test_api.py
+git add src/arckhedlp/api.py src/arckhedlp/web/index.html tests/test_api.py
 git commit -m "feat: rotas http de login, jobs, download e cookies"
 ```
 
@@ -1674,8 +1674,8 @@ git commit -m "feat: rotas http de login, jobs, download e cookies"
 ### Task 9: PWA — interface
 
 **Files:**
-- Modify: `src/inemadlp/web/index.html` (substituir o mínimo da Task 8)
-- Create: `src/inemadlp/web/app.js`, `src/inemadlp/web/style.css`, `src/inemadlp/web/manifest.json`, `src/inemadlp/web/icon.svg`
+- Modify: `src/arckhedlp/web/index.html` (substituir o mínimo da Task 8)
+- Create: `src/arckhedlp/web/app.js`, `src/arckhedlp/web/style.css`, `src/arckhedlp/web/manifest.json`, `src/arckhedlp/web/icon.svg`
 - Test: verificação manual (uma tela; teste automatizado de UI não se paga aqui)
 
 **Interfaces:**
@@ -1691,14 +1691,14 @@ git commit -m "feat: rotas http de login, jobs, download e cookies"
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0b0d">
-  <title>inemadlp</title>
+  <title>arckhedlp</title>
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="/icon.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main>
-    <h1>inemadlp</h1>
+    <h1>arckhedlp</h1>
 
     <section id="tela-login" hidden>
       <form id="form-login">
@@ -1976,8 +1976,8 @@ a.baixar {
 
 ```json
 {
-  "name": "inemadlp",
-  "short_name": "inemadlp",
+  "name": "arckhedlp",
+  "short_name": "arckhedlp",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0b0d",
@@ -2002,7 +2002,7 @@ Run:
 
 ```bash
 DLP_PASSWORD=teste DLP_SECRET_KEY=x DLP_UPLOAD_TOKEN=y DLP_DATA_DIR=./data \
-  .venv/bin/python -m uvicorn inemadlp.api:app --port 8000
+  .venv/bin/python -m uvicorn arckhedlp.api:app --port 8000
 ```
 
 Abrir `http://localhost:8000`, e confirmar: a tela de login aparece; senha errada mostra erro; senha certa mostra o formulário; enfileirar um link real avança o progresso e libera o botão Baixar; o painel de cookies mostra "nunca enviados". Encerrar com Ctrl-C.
@@ -2017,7 +2017,7 @@ Expected: todos PASS (o teste `test_serves_the_pwa` continua passando com o HTML
 - [ ] **Step 7: Commit**
 
 ```bash
-git add src/inemadlp/web
+git add src/arckhedlp/web
 git commit -m "feat: pwa com login, fila e upload de cookies"
 ```
 
@@ -2037,7 +2037,7 @@ git commit -m "feat: pwa com login, fila e upload de cookies"
 
 ```bash
 #!/usr/bin/env bash
-# Extrai os cookies do Firefox local e envia para o inemadlp.
+# Extrai os cookies do Firefox local e envia para o arckhedlp.
 # Uso: DLP_URL=https://dlp.exemplo DLP_UPLOAD_TOKEN=... ./sync-cookies.sh
 set -euo pipefail
 
@@ -2106,7 +2106,7 @@ interface. Funciona do Windows, do Linux e do celular.
 Atalho na máquina Linux com Firefox logado — cron semanal:
 
 ```cron
-0 9 * * 1 DLP_URL=https://dlp.seudominio DLP_UPLOAD_TOKEN=... /home/nmaldaner/projetos/inemadlp/sync-cookies.sh
+0 9 * * 1 DLP_URL=https://dlp.seudominio DLP_UPLOAD_TOKEN=... /home/nmaldaner/projetos/arckhedlp/sync-cookies.sh
 ```
 ````
 
@@ -2126,7 +2126,7 @@ git commit -m "feat: script de sincronizacao de cookies do firefox"
 - Modify: `README.md`
 
 **Interfaces:**
-- Consumes: `inemadlp.api:app` (Task 8).
+- Consumes: `arckhedlp.api:app` (Task 8).
 - Produces: nada consumido por código.
 
 - [ ] **Step 1: Escrever o `Dockerfile`**
@@ -2147,7 +2147,7 @@ VOLUME /data
 EXPOSE 8000
 
 # O yt-dlp quebra quando as fontes mudam: atualizar a cada boot.
-CMD ["sh", "-c", "pip install --no-cache-dir -q -U yt-dlp && exec uvicorn inemadlp.api:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "pip install --no-cache-dir -q -U yt-dlp && exec uvicorn arckhedlp.api:app --host 0.0.0.0 --port 8000"]
 ```
 
 - [ ] **Step 2: Escrever o `docker-compose.yml`**
@@ -2219,7 +2219,7 @@ Acrescentar ao `README.md`:
 ## Deploy na VPS
 
 ```bash
-git clone <repo> inemadlp && cd inemadlp
+git clone <repo> arckhedlp && cd arckhedlp
 cp .env.example .env
 python3 -c "import secrets; print(secrets.token_urlsafe(32))"   # DLP_SECRET_KEY
 python3 -c "import secrets; print(secrets.token_urlsafe(32))"   # DLP_UPLOAD_TOKEN
@@ -2265,7 +2265,7 @@ Com o serviço no ar em `https://dlp.seudominio`:
 4. Enviar um `cookies.txt` exportado pela extensão; conferir que a data aparece no painel.
 5. Enviar um arquivo qualquer que não seja cookies; conferir a mensagem de erro e que a data anterior continua lá.
 6. `docker compose restart app` com um job em andamento; conferir que ele vira erro com "o serviço foi reiniciado durante o download", e não fica preso em "baixando".
-7. Rodar `docker compose exec app python -c "from inemadlp.config import load_settings; import os; s=load_settings(os.environ); from inemadlp.store import Store; from inemadlp import reaper; print(reaper.reap(Store(s.db_path), s.downloads_dir, 0, 9999999999))"` para forçar a expiração; conferir que os arquivos sumiram e a UI mostra "expirado".
+7. Rodar `docker compose exec app python -c "from arckhedlp.config import load_settings; import os; s=load_settings(os.environ); from arckhedlp.store import Store; from arckhedlp import reaper; print(reaper.reap(Store(s.db_path), s.downloads_dir, 0, 9999999999))"` para forçar a expiração; conferir que os arquivos sumiram e a UI mostra "expirado".
 
 - [ ] **Step 3: Documentar a operação no `README.md`**
 

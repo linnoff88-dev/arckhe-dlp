@@ -4,9 +4,9 @@ import hmac
 
 from itsdangerous import BadData, URLSafeSerializer
 
-SESSION_COOKIE = "inemadlp_session"
+SESSION_COOKIE = "arckhedlp_session"
 SESSION_MAX_AGE = 315_360_000  # 10 anos: na prática a sessão não expira
-_SALT = "inemadlp-session"
+_SALT = "arckhedlp-session"
 _PAYLOAD = "ok"
 
 

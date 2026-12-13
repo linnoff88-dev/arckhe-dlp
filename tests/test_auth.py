@@ -1,6 +1,6 @@
 import base64
 
-from inemadlp import auth
+from arckhedlp import auth
 
 CHAVE = "chave-secreta"
 

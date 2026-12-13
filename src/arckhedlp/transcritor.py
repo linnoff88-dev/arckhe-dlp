@@ -63,7 +63,7 @@ def transcrever(
         "Content-Type": f"multipart/form-data; boundary={boundary}",
         # Sem User-Agent explícito, o Cloudflare da Groq bloqueia o urllib
         # padrão do Python (erro 1010).
-        "User-Agent": "inemadlp/1.1.0 (+https://github.com/linnoff88-dev/arckhe-dlp)",
+        "User-Agent": "arckhedlp/1.1.0 (+https://github.com/linnoff88-dev/arckhe-dlp)",
     }
     status, resposta_bytes = post_fn(API_URL, headers, corpo)
 

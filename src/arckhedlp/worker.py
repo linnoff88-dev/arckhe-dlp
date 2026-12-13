@@ -6,9 +6,9 @@ import subprocess
 import time
 from pathlib import Path
 
-from inemadlp import downloader, reaper, transcritor
-from inemadlp.config import Settings
-from inemadlp.store import READY, Store
+from arckhedlp import downloader, reaper, transcritor
+from arckhedlp.config import Settings
+from arckhedlp.store import READY, Store
 
 logger = logging.getLogger(__name__)
 

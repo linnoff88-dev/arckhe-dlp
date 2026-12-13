@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from inemadlp import transcritor
+from arckhedlp import transcritor
 
 
 @pytest.fixture

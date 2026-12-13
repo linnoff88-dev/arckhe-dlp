@@ -5,7 +5,7 @@
 <link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>inemadlp — tu downloader de video, en tu VPS</title>
+<title>arckhedlp — tu downloader de video, en tu VPS</title>
 <meta content="Descargador personal de video y audio: pegas el enlace en el celular, tu VPS lo descarga con yt-dlp y te devuelve el archivo, que se elimina solo después de 6 horas." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -91,7 +91,7 @@
 <link href="https://linnoff88-dev.github.io/arckhe-dlp/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-dlp/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-dlp/guia/es/" hreflang="es" rel="alternate"/></head>
 <body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
 <nav><div class="wrap">
-<a class="brand" href="#top"><span class="emoji">⬇️</span> inemadlp</a>
+<a class="brand" href="#top"><span class="emoji">⬇️</span> arckhedlp</a>
 <span class="sep">|</span>
 <span class="clubpro">
 <a class="arckhe" href="https://arckhe" rel="noopener" target="_blank">ARCKHÉ AI</a>
@@ -119,7 +119,7 @@
 <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-dlp" rel="noopener" target="_blank">Ver en GitHub</a>
 </div>
 </div>
-<figure><img alt="inemadlp — downloader personal en VPS" src="../assets/hero.png"/></figure>
+<figure><img alt="arckhedlp — downloader personal en VPS" src="../assets/hero.png"/></figure>
 </div>
 </header>
 <section id="oque"><div class="wrap">
@@ -170,7 +170,7 @@ dlp.seudominio  A  <span class="s">203.0.113.10</span></pre></div>
 <div class="step"><div class="b">1</div><div>
 <h3>Clonar y ejecutar el instalador</h3>
 <p>Genera los tres secretos, escribe el <code>.env</code> con el permiso correcto, inicia los contenedores e imprime tu contraseña al final.</p>
-<pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-dlp.git &amp;&amp; cd inemadlp</span>
+<pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-dlp.git &amp;&amp; cd arckhedlp</span>
 <span class="k">./instalar.sh dlp.seudominio</span>  <span class="c"># avisa si el DNS todavía no apunta aquí</span></pre>
 </div></div>
 <div class="step"><div class="b">2</div><div>
@@ -192,7 +192,7 @@ dlp.seudominio  A  <span class="s">203.0.113.10</span></pre></div>
 <li>instala la extensión <a href="https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc" rel="noopener" target="_blank"><strong>Get cookies.txt LOCALLY</strong></a> (solo una vez);</li>
 <li>abre YouTube y confirma que aparece tu foto de perfil;</li>
 <li>haz clic en el ícono de la extensión → <strong>Export</strong> — descarga uno <code>cookies.txt</code>;</li>
-<li>en inemadlp, abre el panel <strong>Cookies</strong> y envía ese archivo;</li>
+<li>en arckhedlp, abre el panel <strong>Cookies</strong> y envía ese archivo;</li>
 <li>borra el <code>cookies.txt</code> de la carpeta Downloads: le da acceso a tu cuenta.</li>
 </ol>
 <p>Vuelve a hacerlo solo cuando falle una descarga: la interfaz te avisa <em>"cookies expiradas"</em>.</p>
@@ -233,14 +233,14 @@ dlp.seudominio  A  <span class="s">203.0.113.10</span></pre></div>
 <footer>
 <div class="wrap">
 <div class="pill">Python 3.12</div><div class="pill">FastAPI</div><div class="pill">yt-dlp + ffmpeg</div><div class="pill">SQLite</div><div class="pill">Docker + Caddy</div>
-<p style="margin-top:18px">inemadlp · uso personal, una VPS, un usuario ·
-      <a href="https://github.com/linnoff88-dev/arckhe-dlp">linnoff88-dev/inemadlp</a> ·
+<p style="margin-top:18px">arckhedlp · uso personal, una VPS, un usuario ·
+      <a href="https://github.com/linnoff88-dev/arckhe-dlp">linnoff88-dev/arckhedlp</a> ·
       <a href="https://arckhe">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <script>
   (function(){
-    var KEY='inemadlp-theme';
+    var KEY='arckhedlp-theme';
     var b=document.body, t=document.getElementById('themeToggle');
     if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
     t.addEventListener('click',function(){

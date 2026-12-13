@@ -1,5 +1,5 @@
 [project]
-name = "inemadlp"
+name = "arckhedlp"
 dynamic = ["version"]
 requires-python = ">=3.12"
 dependencies = [
@@ -22,10 +22,10 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-inemadlp = ["web/*"]
+arckhedlp = ["web/*"]
 
 [tool.setuptools.dynamic]
-version = {attr = "inemadlp.__version__"}
+version = {attr = "arckhedlp.__version__"}
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

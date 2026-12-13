@@ -1,4 +1,4 @@
-# inemadlp
+# arckhedlp
 [![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-dlp/)
 
 
@@ -126,7 +126,7 @@ containers e imprime a senha no fim:
 ssh usuario@203.0.113.10
 
 git clone https://github.com/linnoff88-dev/arckhe-dlp.git
-cd inemadlp
+cd arckhedlp
 ./instalar.sh dlp.seudominio
 ```
 
@@ -147,7 +147,7 @@ Se preferir fazer à mão, ou entender cada peça:
 ssh usuario@203.0.113.10
 
 git clone https://github.com/linnoff88-dev/arckhe-dlp.git
-cd inemadlp
+cd arckhedlp
 ```
 
 ### 2. Gerar os três segredos
@@ -231,7 +231,7 @@ esquisita para lembrar.
 
 | Porta | Quem usa | Precisa estar aberta? |
 |---|---|---|
-| **443** | HTTPS — é por onde você usa o inemadlp | **sim** |
+| **443** | HTTPS — é por onde você usa o arckhedlp | **sim** |
 | **80** | O Caddy, para emitir/renovar o certificado e redirecionar para o 443 | **sim** (sem ela o HTTPS não é emitido) |
 | **22** | Seu `ssh` para administrar a VPS | **sim** |
 | 8000 | O app, **só dentro** da rede do Docker | **não** — e não deve ser |
@@ -289,7 +289,7 @@ IP é de datacenter. No Edge ou no Chrome, **logado** no YouTube:
 
 1. instale a extensão [**Get cookies.txt LOCALLY**](https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc);
 2. abra o YouTube, clique na extensão e exporte o `cookies.txt`;
-3. no inemadlp, abra o painel **Cookies** e envie o arquivo.
+3. no arckhedlp, abra o painel **Cookies** e envie o arquivo.
 
 O painel passa a mostrar a data do último envio.
 
@@ -318,7 +318,7 @@ Os cookies são a prova de que existe uma conta logada por trás. Você tira ele
 
 Cookies **não são a sua senha**. São a sua sessão já aberta. Ainda assim, quem
 tiver o arquivo entra na sua conta — por isso ele só vive dentro da sua VPS,
-protegido pela senha do inemadlp.
+protegido pela senha do arckhedlp.
 
 ### Passo a passo (Windows, Edge ou Chrome)
 
@@ -346,10 +346,10 @@ peça de quebra-cabeça 🧩 para achá-la) e escolha **Export** (ou *Export as*
 → `cookies.txt`).
 
 Um arquivo `cookies.txt` cai na sua pasta de Downloads. Ele começa com a linha
-`# Netscape HTTP Cookie File` — o inemadlp recusa o arquivo se essa linha não
+`# Netscape HTTP Cookie File` — o arckhedlp recusa o arquivo se essa linha não
 estiver lá, justamente porque o yt-dlp também recusaria.
 
-O inemadlp também aceita o export em **JSON** que algumas versões dessa (e de
+O arckhedlp também aceita o export em **JSON** que algumas versões dessa (e de
 outras) extensões oferecem — se a página de exportação te der a escolher entre
 `cookies.txt` e JSON, **prefira `cookies.txt`**: é o formato que o yt-dlp lê
 nativamente, então há uma etapa de conversão a menos e menos chance de erro. Se
@@ -357,7 +357,7 @@ o painel recusar o arquivo, a mensagem agora explica o motivo (JSON malformado,
 página HTML salva por engano, campos separados por espaço em vez de TAB,
 arquivo vazio etc.) e o que fazer para corrigir.
 
-**4. Enviar para o inemadlp**
+**4. Enviar para o arckhedlp**
 
 1. abra `https://seu-dominio` (no PC mesmo, é mais fácil que no celular);
 2. entre com a senha, se pedir;
@@ -402,7 +402,7 @@ DLP_URL=https://seu-dominio DLP_UPLOAD_TOKEN=<token> ./sync-cookies.sh
 E, se quiser nunca mais ver o erro, um cron semanal:
 
 ```cron
-0 9 * * 1 DLP_URL=https://seu-dominio DLP_UPLOAD_TOKEN=<token> /caminho/para/inemadlp/sync-cookies.sh
+0 9 * * 1 DLP_URL=https://seu-dominio DLP_UPLOAD_TOKEN=<token> /caminho/para/arckhedlp/sync-cookies.sh
 ```
 
 ---
@@ -434,7 +434,7 @@ Acima disso o job é **recusado com um aviso** dizendo a duração do áudio e o
 sem gastar chamada à API. Não há fatiamento automático: seria possível cortar o
 áudio em pedaços e emendar o texto, mas isso foi deliberadamente deixado de fora
 para manter a coisa simples. Aula longa e podcast, portanto, não são transcritos
-aqui — para esses, use o inemavox.
+aqui — para esses, use o arckhevox.
 
 Exige `GROQ_API_KEY` no `.env`. Sem a chave, a opção não aparece na interface.
 
@@ -449,7 +449,7 @@ US$ 0,04 por hora de áudio.
 Na VPS, um comando:
 
 ```bash
-cd inemadlp
+cd arckhedlp
 ./atualizar.sh
 ```
 
@@ -473,7 +473,7 @@ O `--build` é obrigatório — sem ele o Docker reaproveita a imagem antiga e a
 atualização não tem efeito nenhum.
 
 Depois de atualizar, a versão aparece discretamente no rodapé da interface
-(`inemadlp vX.Y.Z`) — basta abrir o site e conferir se bate com a versão nova
+(`arckhedlp vX.Y.Z`) — basta abrir o site e conferir se bate com a versão nova
 antes de considerar a VPS atualizada.
 
 ---
