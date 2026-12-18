@@ -1,5 +1,5 @@
 # arckhedlp
-[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-dlp/)
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-dlp/guia/)
 
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
